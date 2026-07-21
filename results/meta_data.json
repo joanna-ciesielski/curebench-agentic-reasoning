@@ -1,0 +1,14 @@
+{
+  "meta_data": {
+    "model_name": "gpt-4o-mini",
+    "track": "agentic_reasoning",
+    "model_type": "ChatGPTModel",
+    "base_model_type": "API",
+    "base_model_name": "gpt-4o-mini",
+    "dataset": "curebench_testset_phase2",
+    "additional_info": "Structured markdown reasoning with tool augmentation",
+    "average_tokens_per_question": 1184.72,
+    "average_tools_per_question": 0.49,
+    "tool_category_coverage": "RxNorm, openFDA"
+  }
+}
