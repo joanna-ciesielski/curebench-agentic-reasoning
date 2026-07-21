@@ -3,8 +3,7 @@
 An agentic, tool-augmented reasoning system built for the **CURE-Bench** competition
 (Harvard MIMS Lab) on *drug decision-making in precision therapeutics*. The system
 answers clinical drug- and treatment-selection questions by combining an LLM with
-**live medical-knowledge tools** and **self-consistency voting**, producing
-structured, auditable reasoning for every answer.
+**live medical-knowledge tools**, producing structured, auditable reasoning for every answer.
 
 > Reasoning is generated to assist competition evaluation — not to provide medical advice.
 
@@ -19,18 +18,25 @@ structured, auditable reasoning for every answer.
 - **Structured reasoning** — enforces a markdown template
   (clinical scenario → pharmacological evaluation → safety assessment →
   evidence-based decision → answer + justification) for consistent, auditable output.
-- **Self-consistency voting** — samples multiple reasoning attempts and majority-votes
-  the final choice.
+- **Configurable self-consistency voting** — supports sampling multiple reasoning
+  attempts and majority-voting the final choice (the scaled run below used a single
+  sample, `K=1`, to fit the competition time budget).
 - **Production-grade engineering** — HTTP/response caching, exponential-backoff retries,
-  periodic checkpointing, per-run token/cost tracking, and graceful error handling so a
+  periodic checkpointing, per-run token tracking, and graceful error handling so a
   single failure never breaks a long run.
 
-## Scale & performance
+## Results (full Phase 2 run)
 
-- Ran the full **2,491-question** Phase 2 test set end to end.
-- ~**1,092 tokens/question**, ~**$1.11** total inference cost on `gpt-4o-mini`.
-- Robust to a ~10-hour run via caching + checkpointing.
-- Result / leaderboard placement: _add your final CURE-Bench result here._
+Measured over the full **2,491-question** Phase 2 test set (`meta_data.json`):
+
+- **~1,185 tokens/question** (measured average across the run)
+- **~$1.11 estimated inference cost** on `gpt-4o-mini` (from token usage at API pricing)
+- Tools: RxNorm + openFDA, ~0.49 live tool calls/question after caching
+- Robust to a ~10-hour run via caching + checkpointing
+- CURE-Bench leaderboard placement: _add your final result here._
+
+> Per competition rules, the Phase 2 test set is **private**, so predictions and
+> per-question reasoning are intentionally not published here — only aggregate metrics.
 
 ## Stack
 
@@ -39,8 +45,9 @@ Python · OpenAI API (`gpt-4o-mini`) · RxNorm & openFDA REST APIs · pandas ·
 
 ## Files
 
-- `curebench_track2_agentic_system.ipynb` — the full pipeline (client, medical toolkit,
-  entity extractor, reasoning pipeline, evaluation runner, and submission builder).
+- `curebench_track2_agentic_system.ipynb` — full pipeline (client, medical toolkit,
+  entity extractor, reasoning pipeline, evaluation runner, submission builder).
+- `results/meta_data.json` — aggregate run metadata (model, token usage, tool coverage).
 
 ## Competition
 
