@@ -33,7 +33,7 @@ Measured over the full **2,491-question** Phase 2 test set (`meta_data.json`):
 - **~$1.11 estimated inference cost** on `gpt-4o-mini` (from token usage at API pricing)
 - Tools: RxNorm + openFDA, ~0.49 live tool calls/question after caching
 - Robust to a ~10-hour run via caching + checkpointing
-- CURE-Bench leaderboard placement: _add your final result here._
+- CURE-Bench leaderboard placement: **21st of 322 (top 7%)** on Track 2, leaderboard score 0.60627
 
 > Per competition rules, the Phase 2 test set is **private**, so predictions and
 > per-question reasoning are intentionally not published here — only aggregate metrics.
